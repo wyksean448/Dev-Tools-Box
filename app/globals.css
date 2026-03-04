@@ -475,6 +475,224 @@ body {
   color: #fecaca;
 }
 
+.markdown-tool-grid {
+  align-items: start;
+}
+
+.markdown-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.markdown-chip input {
+  margin: 0;
+}
+
+.markdown-input.no-wrap {
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.markdown-preview-shell {
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: rgba(3, 7, 18, 0.2);
+  min-height: 180px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.markdown-preview {
+  padding: 14px;
+  line-height: 1.58;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.markdown-preview > :first-child {
+  margin-top: 0;
+}
+
+.markdown-preview > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  margin-top: 1.15em;
+  margin-bottom: 0.55em;
+  line-height: 1.25;
+}
+
+.markdown-preview p,
+.markdown-preview ul,
+.markdown-preview ol,
+.markdown-preview blockquote,
+.markdown-preview pre,
+.markdown-preview table {
+  margin: 0.8em 0;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+  padding-left: 1.4em;
+}
+
+.markdown-preview li + li {
+  margin-top: 0.2em;
+}
+
+.markdown-preview a {
+  color: #22d3ee;
+}
+
+:root[data-theme="light"] .markdown-preview a {
+  color: #0369a1;
+}
+
+.markdown-preview blockquote {
+  border-left: 3px solid rgba(45, 212, 191, 0.6);
+  margin-left: 0;
+  padding: 2px 0 2px 12px;
+  color: var(--text-soft);
+}
+
+.markdown-preview hr {
+  border: 0;
+  border-top: 1px solid var(--panel-border);
+}
+
+.markdown-preview code {
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 0.92em;
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.34);
+}
+
+.markdown-preview pre {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.58);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  overflow: auto;
+}
+
+.markdown-preview pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.markdown-preview table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.markdown-preview th {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+.markdown-preview img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.markdown-preview input[type="checkbox"] {
+  transform: translateY(1px);
+  margin-right: 0.4em;
+}
+
+.markdown-preview details {
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: rgba(15, 23, 42, 0.14);
+}
+
+.markdown-preview summary {
+  cursor: pointer;
+}
+
+.markdown-preview .footnotes {
+  margin-top: 1.2em;
+  border-top: 1px dashed rgba(148, 163, 184, 0.4);
+  padding-top: 0.8em;
+  font-size: 0.94em;
+}
+
+.markdown-preview .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+.markdown-preview .hljs {
+  background: transparent;
+  color: #e5e7eb;
+}
+
+:root[data-theme="light"] .markdown-preview pre {
+  background: rgba(148, 163, 184, 0.16);
+  border-color: rgba(100, 116, 139, 0.35);
+}
+
+:root[data-theme="light"] .markdown-preview .hljs {
+  color: #1e293b;
+}
+
+.markdown-preview .hljs-keyword,
+.markdown-preview .hljs-selector-tag,
+.markdown-preview .hljs-built_in,
+.markdown-preview .hljs-name,
+.markdown-preview .hljs-tag {
+  color: #93c5fd;
+}
+
+.markdown-preview .hljs-string,
+.markdown-preview .hljs-attr,
+.markdown-preview .hljs-template-tag,
+.markdown-preview .hljs-template-variable {
+  color: #fca5a5;
+}
+
+.markdown-preview .hljs-number,
+.markdown-preview .hljs-literal,
+.markdown-preview .hljs-type,
+.markdown-preview .hljs-params {
+  color: #fcd34d;
+}
+
+.markdown-preview .hljs-comment,
+.markdown-preview .hljs-quote {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.markdown-preview .hljs-title,
+.markdown-preview .hljs-function {
+  color: #67e8f9;
+}
+
+@media (max-width: 860px) {
+  .markdown-preview-shell {
+    max-height: 420px;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
