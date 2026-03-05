@@ -687,6 +687,26 @@ body {
   color: #67e8f9;
 }
 
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-chip input {
+  margin: 0;
+}
+
+.compact-field {
+  min-width: 170px;
+}
+
+@media (max-width: 860px) {
+  .compact-field {
+    min-width: 0;
+  }
+}
+
 @media (max-width: 860px) {
   .markdown-preview-shell {
     max-height: 420px;

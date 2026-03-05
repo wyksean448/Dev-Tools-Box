@@ -2,6 +2,7 @@ import { ToolDefinition } from "@/components/tools/types";
 import { ApiRequestTool } from "@/components/tools/ApiRequestTool";
 import { Base64Tool } from "@/components/tools/Base64Tool";
 import { CaseConverterTool } from "@/components/tools/CaseConverterTool";
+import { CronTool } from "@/components/tools/CronTool";
 import { DateDiffTool } from "@/components/tools/DateDiffTool";
 import { DiffTool } from "@/components/tools/DiffTool";
 import { HashTool } from "@/components/tools/HashTool";
@@ -102,6 +103,14 @@ export const tools: ToolDefinition[] = [
     category: "Time",
     tags: ["unix", "timestamp", "datetime", "utc"],
     Component: TimestampTool
+  },
+  {
+    id: "cron",
+    title: "Cron Scheduler",
+    description: "Validate cron expressions, read schedule text, and preview next trigger times by timezone",
+    category: "Time",
+    tags: ["cron", "schedule", "timezone", "timer"],
+    Component: CronTool
   },
   {
     id: "date-diff",
