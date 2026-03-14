@@ -341,6 +341,10 @@ body {
   gap: 12px;
 }
 
+.work-grid.stacked {
+  grid-template-columns: 1fr;
+}
+
 .inline-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -373,6 +377,10 @@ body {
   min-height: 180px;
   resize: vertical;
   line-height: 1.42;
+}
+
+.textarea.large {
+  min-height: 420px;
 }
 
 .textarea.mono,
@@ -758,5 +766,246 @@ body {
 
   .tool-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* JSON Tool 增强样式 */
+.json-tool-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 320px);
+  min-height: 500px;
+  gap: 0;
+}
+
+.json-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.3);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px 12px 0 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.json-toolbar-left,
+.json-toolbar-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--panel-border);
+  margin: 0 4px;
+}
+
+.json-main-area {
+  flex: 1;
+  display: flex;
+  border-left: 1px solid var(--panel-border);
+  border-right: 1px solid var(--panel-border);
+  background: rgba(3, 7, 18, 0.2);
+  overflow: hidden;
+}
+
+.json-textarea {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  padding: 16px;
+  resize: none;
+  outline: none;
+  tab-size: 2;
+}
+
+.json-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.json-tree-view {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
+
+.json-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.json-placeholder p {
+  margin: 0;
+}
+
+.json-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.25);
+  border: 1px solid var(--panel-border);
+  border-radius: 0 0 12px 12px;
+  font-size: 0.82rem;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.json-statusbar-left,
+.json-statusbar-right {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-soft);
+}
+
+.status-item.status-ok {
+  color: var(--ok);
+}
+
+.status-item.status-error {
+  color: var(--danger);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  transform: none;
+  border-color: var(--panel-border);
+}
+
+.btn-icon {
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.25);
+  color: var(--text-main);
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.15s ease;
+}
+
+.btn-icon:hover {
+  border-color: rgba(148, 163, 184, 0.75);
+  transform: translateY(-1px);
+}
+
+.json-viewer-container {
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: rgba(3, 7, 18, 0.2);
+  min-height: 180px;
+  max-height: 600px;
+  overflow: auto;
+  padding: 12px;
+}
+
+.json-viewer-container.large {
+  min-height: 420px;
+  max-height: 800px;
+}
+
+.json-viewer-placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 20px;
+  text-align: center;
+}
+
+.textarea.with-line-numbers {
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  line-height: 1.5;
+  tab-size: 2;
+}
+
+/* 覆盖 react-json-view-lite 的默认样式以适配主题 */
+.json-tree-view .json-view {
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 0.9rem;
+}
+
+.json-tree-view .json-view .json-view--property {
+  color: var(--accent-strong);
+}
+
+.json-tree-view .json-view .json-view--string {
+  color: #fca5a5;
+}
+
+.json-tree-view .json-view .json-view--number {
+  color: #fcd34d;
+}
+
+.json-tree-view .json-view .json-view--boolean {
+  color: #93c5fd;
+}
+
+.json-tree-view .json-view .json-view--null {
+  color: #9ca3af;
+}
+
+.json-tree-view .json-view .json-view--chevron {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .json-tree-view .json-view .json-view--property {
+  color: #0369a1;
+}
+
+:root[data-theme="light"] .json-tree-view .json-view .json-view--string {
+  color: #b91c1c;
+}
+
+:root[data-theme="light"] .json-tree-view .json-view .json-view--number {
+  color: #ca8a04;
+}
+
+:root[data-theme="light"] .json-tree-view .json-view .json-view--boolean {
+  color: #1e40af;
+}
+
+@media (max-width: 860px) {
+  .json-tool-container {
+    height: calc(100vh - 280px);
+    min-height: 400px;
+  }
+  
+  .json-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .json-toolbar-left,
+  .json-toolbar-right {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .toolbar-divider {
+    display: none;
   }
 }
